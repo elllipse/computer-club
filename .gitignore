@@ -1,0 +1,12 @@
+# Qt Creator
+CMakeLists.txt.user*
+*.autosave
+.qtcreator/
+
+# Сборка
+build/
+build-*/
+cmake-build-*/
+
+# macOS
+.DS_Store
