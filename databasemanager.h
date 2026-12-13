@@ -1,4 +1,3 @@
-
 #ifndef DATABASEMANAGER_H
 #define DATABASEMANAGER_H
 
@@ -15,6 +14,9 @@ public:
     bool executeQuery(const QString &query);
 
     QSqlDatabase getDatabase() const;
+
+    // Экспорт данных базы в JSON
+    bool exportToJson(const QString &filePath);
 
 private:
     QSqlDatabase m_database;

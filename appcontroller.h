@@ -96,6 +96,9 @@ public:
         const QString &from,
         const QString &to) const;
 
+    // Экспорт данных базы в JSON
+    Q_INVOKABLE bool exportDataToJson(const QString &filePath);
+
 signals:
     void userChanged();
     void statusMessageChanged();

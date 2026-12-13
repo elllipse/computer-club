@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Basic
+import QtQuick.Dialogs
 
 ApplicationWindow {
     id: window
@@ -213,6 +214,19 @@ ApplicationWindow {
     Component.onCompleted: {
         if (appController.loggedIn)
             refreshData()
+    }
+
+    FileDialog {
+        id: jsonExportDialog
+        title: "Сохранить резервную копию данных"
+        fileMode: FileDialog.SaveFile
+        nameFilters: ["JSON files (*.json)"]
+        defaultSuffix: "json"
+
+        onAccepted: {
+            var path = decodeURIComponent(selectedFile.toString().replace(/^file:\/\//, ""))
+            appController.exportDataToJson(path)
+        }
     }
 
     Popup {
@@ -521,6 +535,13 @@ ApplicationWindow {
 
                 Item {
                     Layout.fillHeight: true
+                }
+
+                Button {
+                    Layout.fillWidth: true
+                    visible: appController.isAdmin
+                    text: "Экспортировать JSON"
+                    onClicked: jsonExportDialog.open()
                 }
 
                 Button {

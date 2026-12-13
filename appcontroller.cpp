@@ -884,3 +884,24 @@ QVariantMap AppController::getSessionStatistics(
     return result;
 }
 
+// Экспорт данных приложения в JSON-файл
+bool AppController::exportDataToJson(const QString &filePath)
+{
+    if (!m_currentUser || !m_currentUser->isAdmin()) {
+        setStatusMessage("Экспорт доступен только администратору");
+        return false;
+    }
+
+    if (!m_databaseManager) {
+        setStatusMessage("База данных недоступна");
+        return false;
+    }
+
+    if (!m_databaseManager->exportToJson(filePath)) {
+        setStatusMessage("Не удалось экспортировать данные в JSON");
+        return false;
+    }
+
+    setStatusMessage("Данные успешно экспортированы в JSON");
+    return true;
+}
